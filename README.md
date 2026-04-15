@@ -12,7 +12,7 @@ Two pieces:
 
 ## Why the split?
 
-Hackathon storyline: anyone can write a Solana buy/sell bot. Production sniping is about **transaction landing** — getting your tx to the leader before the rest of the world. Astralane's MEV-protected `sendTransaction`, fanned out across regional gateways with a tip instruction, is what actually lands your tx ahead of everyone else. The point of the demo is showing how a one-shot AI prompt upgrades a vanilla bot into one that uses production landing infrastructure correctly.
+Anyone can write a Solana buy/sell bot. Production sniping is about **transaction landing** — getting your tx to the leader before the rest of the world. Astralane's MEV-protected `sendTransaction`, fanned out across regional gateways with a tip instruction, is what actually lands your tx ahead of everyone else. The point of the demo is showing how a one-shot AI prompt upgrades a vanilla bot into one that uses production landing infrastructure correctly.
 
 ## Setup
 
@@ -22,12 +22,12 @@ cd sniping-demo
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# edit .env: PRIVATE_KEY, HELIUS_API_KEY, TARGET_MINT
+# edit .env: PRIVATE_KEY, SOLANA_RPC, TARGET_MINT
 ```
 
 You need:
 - A Solana wallet with at least ~0.01 SOL on mainnet
-- A Helius API key (free tier works) for read-only RPC calls
+- A Solana RPC URL for read-only calls (any provider with a working JSON-RPC endpoint)
 - A pump.fun mint that still has an active bonding curve (the default in `.env.example` is the last token we sniped during testing — replace it if it has migrated to Raydium)
 
 ## Run the baseline
@@ -72,10 +72,10 @@ All in `.env`:
 - `BUY_SOL_AMOUNT` — SOL spent per snipe (default `0.001`)
 - `SLIPPAGE_BPS` — buy/sell slippage tolerance, basis points (default `3000` = 30%)
 - `AUTO_SELL_DELAY` — seconds to hold after buy (default `5`)
-- `SOLANA_RPC` — override the read-only RPC (defaults to Helius)
+- `SOLANA_RPC` — Solana JSON-RPC URL used for reads + the baseline sendTransaction
 
 ## Notes
 
 - The default `TARGET_MINT` is a real pump.fun token from earlier testing. Pump.fun bonding curves close once the token migrates to Raydium — if the buy fails because the curve is unreadable, swap in any active pump.fun mint.
 - Keep `BUY_SOL_AMOUNT` small until you're confident. Two transactions are sent (buy + sell) and each pays a network fee plus slippage.
-- The baseline only uses Helius for `getAccountInfo`, `getLatestBlockhash`, `getTransaction`, and `sendTransaction`. After the Astralane prompt runs, only the `sendTransaction` path moves to Astralane — the read-only calls stay on Helius.
+- The baseline uses your `SOLANA_RPC` for `getAccountInfo`, `getLatestBlockhash`, `getTransaction`, and `sendTransaction`. After the Astralane prompt runs, only the `sendTransaction` path moves to Astralane — the read-only calls stay on `SOLANA_RPC`.

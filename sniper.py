@@ -29,17 +29,12 @@ def _require_env(name: str) -> str:
 
 
 PRIVATE_KEY = _require_env("PRIVATE_KEY")
-HELIUS_API_KEY = _require_env("HELIUS_API_KEY")
+SOLANA_RPC = _require_env("SOLANA_RPC")
 TARGET_MINT = _require_env("TARGET_MINT")
 
 BUY_SOL_AMOUNT = float(os.environ.get("BUY_SOL_AMOUNT", "0.001"))
 SLIPPAGE_BPS = int(os.environ.get("SLIPPAGE_BPS", "3000"))
 AUTO_SELL_DELAY = int(os.environ.get("AUTO_SELL_DELAY", "5"))
-
-SOLANA_RPC = os.environ.get(
-    "SOLANA_RPC",
-    f"https://mainnet.helius-rpc.com/?api-key={HELIUS_API_KEY}",
-)
 
 PUMPFUN = Pubkey.from_string("6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P")
 SYSTEM_PROGRAM = Pubkey.from_string("11111111111111111111111111111111")
